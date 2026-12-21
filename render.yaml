@@ -1,0 +1,27 @@
+# Render blueprint for WISHBOT-MD
+# Deploy: https://render.com/deploy?repo=https://github.com/abongothomas89-netizen/WISHBOT-MD
+# Get your SESSION_ID first at https://wishbotpair.apps.sadenet.tech
+services:
+  - type: web
+    name: wishbot-md
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: SESSION_ID
+        sync: false
+      - key: OWNER_NUMBER
+        value: "254136114450"
+      - key: BOT_NAME
+        value: WISHBOT
+      - key: BOT_PREFIX
+        value: "."
+      - key: BOT_MODE
+        value: public
+      - key: BOT_TIMEZONE
+        value: Africa/Nairobi
+      - key: DATABASE_URL
+        sync: false

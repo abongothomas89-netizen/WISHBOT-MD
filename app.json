@@ -1,0 +1,74 @@
+{
+  "buildpacks": [
+    {
+      "url": "heroku-community/apt"
+    },
+    {
+      "url": "heroku/nodejs"
+    },
+    {
+      "url": "https://github.com/jonathanong/heroku-buildpack-ffmpeg-latest.git"
+    },
+    {
+      "url": "https://github.com/clhuang/heroku-buildpack-webp-binaries.git"
+    }
+  ],
+  "description": "WISHBOT WhatsApp bot. Get your SESSION_ID at https://wishbotpair.apps.sadenet.tech then deploy.",
+  "env": {
+    "BOT_MODE": {
+      "description": "Bot operating mode. Options: public, private, group, solo, sudo, super, buttons, channel. Defaults to 'public'.",
+      "required": false,
+      "value": "public"
+    },
+    "BOT_NAME": {
+      "description": "Display name for the bot. Defaults to WISHBOT.",
+      "required": false,
+      "value": "WISHBOT"
+    },
+    "BOT_PREFIX": {
+      "description": "Command prefix for the bot (e.g. . or ! or ?). Defaults to '.' if not set.",
+      "required": false,
+      "value": "."
+    },
+    "BOT_TIMEZONE": {
+      "description": "Timezone for time/date display in menus (e.g. Africa/Nairobi, Asia/Kolkata, America/New_York).",
+      "required": false,
+      "value": "Africa/Nairobi"
+    },
+    "DATABASE_URL": {
+      "description": "OPTIONAL: PostgreSQL connection string for persistent storage (Heroku Postgres, Supabase, Neon, Railway). Leave blank to run on SQLite only.",
+      "required": false,
+      "value": ""
+    },
+    "OWNER_NUMBER": {
+      "description": "Your WhatsApp number in international format without + (e.g. 254136114450). Grants owner privileges.",
+      "required": false,
+      "value": "254136114450"
+    },
+    "SESSION_ID": {
+      "description": "Your WhatsApp session ID from https://wishbotpair.apps.sadenet.tech - paste the whole value, no quotes, no spaces. Never share it with anyone.",
+      "required": false,
+      "value": ""
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  },
+  "keywords": [
+    "whatsapp",
+    "bot",
+    "wishbot",
+    "baileys",
+    "session"
+  ],
+  "logo": "https://raw.githubusercontent.com/abongothomas89-netizen/Thomas254/main/commands/menus/media/wishbot.svg",
+  "name": "WISHBOT-MD",
+  "repository": "https://github.com/abongothomas89-netizen/WISHBOT-MD",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "website": "https://wishbotpair.apps.sadenet.tech"
+}
