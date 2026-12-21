@@ -46,7 +46,7 @@
       "value": "254136114450"
     },
     "SESSION_ID": {
-      "description": "Your WhatsApp session ID from https://wishbotpair.apps.sadenet.tech - paste the whole value, no quotes, no spaces. Never share it with anyone.",
+      "description": "Your WhatsApp session ID from https://wishbotpair.apps.sadenet.tech - plain Base64, paste the whole value with no prefix, no quotes and no spaces. Never share it with anyone.",
       "required": false,
       "value": ""
     }

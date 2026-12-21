@@ -16,6 +16,8 @@ Pair your WhatsApp number on the official pairing site:
 
 Choose QR code or pairing code, link your number, and your SESSION_ID will be
 sent to your own WhatsApp and shown once on the site. Copy the whole value.
+It is plain Base64 with no prefix — paste it exactly as shown, with no
+quotes and no spaces.
 
 > Never share your SESSION_ID with anyone. It is the key to your WhatsApp
 > account. The owner will never ask you for it.
@@ -56,7 +58,7 @@ Heroku, Render, Railway, Fly.io and most panels.
 
 | Variable | Required | Description |
 | --- | --- | --- |
-| `SESSION_ID` | Yes | Whole session value from the pairing site, no quotes, no spaces |
+| `SESSION_ID` | Yes | Whole plain-Base64 session value from the pairing site, no prefix, no quotes, no spaces |
 | `OWNER_NUMBER` | Yes | Your WhatsApp number with country code, no `+` (owner: `254136114450`) |
 | `BOT_NAME` | No | Display name, defaults to `WISHBOT` |
 | `BOT_PREFIX` | No | Command prefix, defaults to `.` |
