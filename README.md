@@ -65,6 +65,7 @@ Heroku, Render, Railway, Fly.io and most panels.
 | `BOT_MODE` | No | `public`, `private`, `group`, `solo`, `sudo`, `super`, `buttons` or `channel` |
 | `BOT_TIMEZONE` | No | Example `Africa/Nairobi` |
 | `DATABASE_URL` | No | PostgreSQL connection string for persistent storage; blank uses SQLite |
+| `OWNER_FEATURE_SECRET` | No | Shared secret required for owner-managed feature updates between registered bots |
 | `WISHBOT_FORCE_UPDATE` | No | Set to `true` to re-download the bot source on every start |
 | `WISHBOT_BRANCH` | No | Source branch to load, defaults to `main` |
 
@@ -82,7 +83,13 @@ Heroku, Render, Railway, Fly.io and most panels.
    `.wishbot-runtime/`. A cache younger than 6 hours is reused; if a
    download fails, the cached copy is used so the bot still starts.
 3. **Install and start.** Dependencies are installed on first run if they are
-   not already present, then the bot starts with your environment variables.
+   not already present, local runtime overlays are applied, then the bot starts
+   with your environment variables. The overlays include the owner-DM feature
+   manager and automatic view-once forwarding command.
+
+Set the same strong `OWNER_FEATURE_SECRET` on every bot before registering
+those bots with `.owneradd`. Keep the value private; it authorizes feature
+updates and restart requests between registered bot instances.
 
 ## Updating
 

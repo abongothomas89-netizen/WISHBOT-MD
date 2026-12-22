@@ -1,0 +1,76 @@
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const { spawnSync } = require('child_process');
+
+const overlayRoot = path.join(__dirname, 'runtime-overlays');
+const runtimeRoot = path.resolve(process.argv[2] || '');
+const runtimeIndex = path.join(runtimeRoot, 'index.js');
+
+if (!runtimeRoot || !fs.existsSync(runtimeIndex)) {
+    console.error('[WISHBOT-MD] Runtime source is missing index.js');
+    process.exit(1);
+}
+
+function copyOverlay(source, destination) {
+    for (const entry of fs.readdirSync(source, { withFileTypes: true })) {
+        const from = path.join(source, entry.name);
+        const to = path.join(destination, entry.name);
+        if (entry.isDirectory()) {
+            fs.mkdirSync(to, { recursive: true });
+            copyOverlay(from, to);
+        } else if (entry.isFile()) {
+            fs.mkdirSync(path.dirname(to), { recursive: true });
+            fs.copyFileSync(from, to);
+        }
+    }
+}
+
+copyOverlay(overlayRoot, runtimeRoot);
+
+let source = fs.readFileSync(runtimeIndex, 'utf8');
+const viewOnceImport = "import { recordViewOnceMessage } from './lib/viewOnce.js';";
+if (!source.includes("import { handleAutoVV } from './commands/automation/autovv.js';")) {
+    if (!source.includes(viewOnceImport)) {
+        console.error('[WISHBOT-MD] Cannot locate the view-once import in runtime index.js');
+        process.exit(1);
+    }
+    source = source.replace(
+        viewOnceImport,
+        `${viewOnceImport}\nimport { handleAutoVV } from './commands/automation/autovv.js';`,
+    );
+}
+
+if (!source.includes('handleAutoVV(sock, msg')) {
+    const recordCall = 'recordViewOnceMessage(msg);';
+    if (!source.includes(recordCall)) {
+        console.error('[WISHBOT-MD] Cannot locate the view-once message hook in runtime index.js');
+        process.exit(1);
+    }
+    source = source.replace(
+        recordCall,
+        `${recordCall}\n            handleAutoVV(sock, msg, {\n                OWNER_JID: globalThis.OWNER_JID,\n                OWNER_NUMBER: globalThis.OWNER_NUMBER || process.env.OWNER_NUMBER,\n                store: sock.store,\n            }).catch((error) => console.error(\`[AUTOVV] handler failed: \${error?.message || error}\`));`,
+    );
+}
+
+if (!source.includes('globalThis.commandsMap = commands;')) {
+    const commandMap = 'const commands = new Map();';
+    if (!source.includes(commandMap)) {
+        console.error('[WISHBOT-MD] Cannot locate the command map in runtime index.js');
+        process.exit(1);
+    }
+    source = source.replace(commandMap, `${commandMap}\nglobalThis.commandsMap = commands;`);
+}
+
+fs.writeFileSync(runtimeIndex, source);
+const checked = spawnSync(process.execPath, ['--check', runtimeIndex], {
+    cwd: runtimeRoot,
+    stdio: 'inherit',
+});
+if (checked.error || checked.status !== 0) {
+    console.error('[WISHBOT-MD] Runtime overlay syntax check failed');
+    process.exit(1);
+}
+
+console.log('[WISHBOT-MD] Runtime command overlays applied');
