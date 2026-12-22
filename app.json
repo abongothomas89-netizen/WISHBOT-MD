@@ -49,6 +49,16 @@
       "description": "Your WhatsApp session ID from https://wishbotpair.apps.sadenet.tech - plain Base64, paste the whole value with no prefix, no quotes and no spaces. Never share it with anyone.",
       "required": false,
       "value": ""
+    },
+    "CALL_DIALER": {
+      "description": "Optional call dialer for .call/.vcall: udp (default for Android-identity pairing) or node-datachannel. Leave blank for automatic.",
+      "required": false,
+      "value": ""
+    },
+    "CALL_PUBLIC": {
+      "description": "Optional: set true to let everyone use .call/.vcall (default owner/sudo only).",
+      "required": false,
+      "value": ""
     }
   },
   "formation": {
