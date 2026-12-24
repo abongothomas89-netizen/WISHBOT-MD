@@ -1,5 +1,5 @@
 # WISHBOT-MD
-https://cdn.crysnova.qzz.io/files/1798147203297-14238d5d-4255-4dd3-b49c-37e3d33ffa08.jpeg
+
 Official deployment repo for **WISHBOT**, a WhatsApp bot with AI chat, media
 downloads (songs and video), group management, stickers, games and more.
 
