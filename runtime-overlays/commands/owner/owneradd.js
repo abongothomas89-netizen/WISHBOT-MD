@@ -165,4 +165,4 @@ export default {
             text: `Unknown action. Use ${prefix}owneradd help`,
         }, { quoted: msg });
     },
-};
+};commands/christmas.js
