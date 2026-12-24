@@ -99,7 +99,7 @@ immediate update.
 
 ## Support
 
-- Pairing site: https://wishbotpair.apps.sadenet.tech
+- Pairing site: https://wish-545c1be248ca.herokuapp.com/
 - Owner: +254136114450
 
 ## Warning
