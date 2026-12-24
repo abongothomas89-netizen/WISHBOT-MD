@@ -12,7 +12,7 @@ need to fork or re-deploy for updates.
 
 Pair your WhatsApp number on the official pairing site:
 
-**https://wishbotpair.apps.sadenet.tech**
+**https://wish-545c1be248ca.herokuapp.com/**
 
 Choose QR code or pairing code, link your number, and your SESSION_ID will be
 sent to your own WhatsApp and shown once on the site. Copy the whole value.
