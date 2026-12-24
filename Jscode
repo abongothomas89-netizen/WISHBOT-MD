@@ -71,4 +71,30 @@ module.exports = {
       }, { quoted: m });
     }
   }
-};
+};// WISHBOT-MD - CHRISTMAS WISHES - EVERY DAY
+// Created for WISH HOSTING
+
+const wishes = [
+  "🎄 Merry Christmas! May your day be full of love, joy & blessings! ❤️",
+  "🎅 Merry Christmas! Wishing you peace, happiness & good food! 🍗",
+  "✨ Merry Christmas! May God bless you and your family this season! 🙏",
+  "🎁 Merry Christmas! New blessings, new joy, new favour coming! 🔥",
+  "⭐ Merry Christmas from WISHBOT-MD! Stay blessed & stay happy! 💫",
+  "🎄 Merry Christmas! May this season bring you money, love & success! 💰",
+  "❄️ Merry Christmas! Jesus is the reason for the season! ✝️"
+]
+
+function makeBox() {
+  const randomWish = wishes[Math.floor(Math.random() * wishes.length)]
+  return `╔══════════════════════════╗
+║                              ║
+║   🎄 *MERRY CHRISTMAS* 🎄    ║
+║                              ║
+╠══════════════════════════╣
+║                              ║
+║  ${randomWish}  ║
+║                              ║
+╠══════════════════════════╣
+║                              ║
+║   ❤️ From *WISHBOT-MD* ❤️    ║
+║   🎅
