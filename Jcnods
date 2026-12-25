@@ -1,0 +1,73 @@
+const axios = require('axios');
+
+module.exports = {
+  name: 'url',
+  alias: ['dl', 'download', 'urldl'],
+  desc: 'Download file from URL',
+  category: 'Downloader',
+
+  async execute(sock, m, args) {
+    try {
+      const url = args[0];
+      if (!url) {
+        return await sock.sendMessage(m.key.remoteJid, {
+          text: `❌ *Use like this:*\n\n.url https://example.com/video.mp4\n\nExample:\n.url https://link-to-image.jpg`
+        }, { quoted: m });
+      }
+
+      if (!url.startsWith('http')) {
+        return await sock.sendMessage(m.key.remoteJid, {
+          text: `❌ That is not a valid link. Must start with https://`
+        }, { quoted: m });
+      }
+
+      await sock.sendMessage(m.key.remoteJid, {
+        text: `⏳ Downloading... Please wait...`
+      }, { quoted: m });
+
+      const response = await axios.get(url, {
+        responseType: 'arraybuffer',
+        timeout: 60000,
+        headers: { 'User-Agent': 'Mozilla/5.0' }
+      });
+
+      const contentType = response.headers['content-type'] || '';
+      const buffer = Buffer.from(response.data);
+
+      // If it's an image
+      if (contentType.includes('image')) {
+        await sock.sendMessage(m.key.remoteJid, {
+          image: buffer,
+          caption: `✅ Downloaded from:\n${url}`
+        }, { quoted: m });
+      }
+      // If it's a video
+      else if (contentType.includes('video')) {
+        await sock.sendMessage(m.key.remoteJid, {
+          video: buffer,
+          caption: `✅ Downloaded from:\n${url}`
+        }, { quoted: m });
+      }
+      // If it's audio
+      else if (contentType.includes('audio')) {
+        await sock.sendMessage(m.key.remoteJid, {
+          audio: buffer,
+          mimetype: 'audio/mp4'
+        }, { quoted: m });
+      }
+      // Anything else - send as document
+      else {
+        await sock.sendMessage(m.key.remoteJid, {
+          document: buffer,
+          fileName: 'downloaded-file',
+          caption: `✅ Downloaded from:\n${url}`
+        }, { quoted: m });
+      }
+
+    } catch (e) {
+      console.log(e);
+      await sock.sendMessage(m.key.remoteJid, {
+        text: `❌ Failed to download.\nLink may be broken, too big, or site blocked it.`
+      }, { quoted: m });
+    }
+  }
