@@ -17,7 +17,7 @@
   "scripts": {
     "start": "node index.js"
   },
-  "version": "1.0.0",
+  "version": "2.1.0",
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
     "@hapi/boom": "^10.0.1",
@@ -58,7 +58,7 @@
     "sql.js": "^1.14.1",
     "systeminformation": "^5.31.5",
     "undici": "^7.0.0",
-    "wolfsocket": "1.0.1",
+    "woishsocket": "1.0.1",
     "ws": "^8.20.0"
   }
 }
