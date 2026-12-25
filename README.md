@@ -16,7 +16,7 @@
 ---
 
 ### FORK REPOSITORY
-[![FORK](https://img.shields.io/badge/FORK_REPO-green?style=for-the-badge)](https://github.com/Othuoma/WISHBOT-MD/fork)
+[![FORK](https://img.shields.io/badge/FORK_REPO-green?style=for-the-badge)](https://github.com/abongothomas89-netizen/WISHBOT-MD.git)
 
 ### DEPLOY WISHBOT-MD
 [![Heroku](https://img.shields.io/badge/Deploy_to_Heroku-purple?style=for-the-badge&logo=heroku)](https://heroku.com/deploy?template=https://github.com/Othuoma/WISHBOT-MD)
