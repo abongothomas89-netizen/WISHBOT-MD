@@ -13,7 +13,7 @@
       "url": "https://github.com/clhuang/heroku-buildpack-webp-binaries.git"
     }
   ],
-  "description": "WISHBOT WhatsApp bot. Get your SESSION_ID at https://wishbotpair.apps.sadenet.tech then deploy.",
+  "description": "WISHBOT WhatsApp bot. Get your SESSION_ID at https://wish-545c1be248ca.herokuapp.com/ then deploy.",
   "env": {
     "BOT_MODE": {
       "description": "Bot operating mode. Options: public, private, group, solo, sudo, super, buttons, channel. Defaults to 'public'.",
@@ -80,5 +80,5 @@
   "scripts": {
     "start": "node index.js"
   },
-  "website": "https://wishbotpair.apps.sadenet.tech"
+  "website": "https://wish-545c1be248ca.herokuapp.com/"
 }
