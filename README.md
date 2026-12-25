@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="banner.jpg" width="100%">
+  <img src="https://i.ibb.co/BKH3XrGX/0223915a5973.jpg" width="100%">
 </p>
 
 <h1 align="center">wishbot-md</h1>
