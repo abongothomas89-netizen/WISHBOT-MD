@@ -2,7 +2,7 @@
 
 > The Best WhatsApp Bot For Countdown, AI, Games & Fun!
 
-![Version](https://img.shields.io/badge/Version-2.1.0-green)
+![Version](https://i.ibb.co/WSzmq9p/00a6e7ca48c3.jpg)
 ![Stars](https://img.shields.io/github/stars/abongothomas89-netizen/WISHBOT-MD)
 
 ---
