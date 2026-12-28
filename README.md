@@ -34,7 +34,7 @@ Pair your number here to get SESSION_ID:
 [![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://www.heroku.com/deploy?/template=https://github.com/abongothomas89-netizen/WISHBOT-MD)
 
 ## 🚀 Deploy to //panel.sadenet.tech/
-img src=("https://panel.sadenet.tech/deploy-button-large.svg" width="340" alt="Deploy to SadeNet"/>
+
 
 [![Deploy](https://panel.sadenet.tech/)](https://panel.sadenet.tech/deploy?/template=https://github.com/abongothomas89-netizen/WISHBOT-MD.git)
 
