@@ -1,7 +1,7 @@
 # 🤖 WISHBOT-MD - Version 2.1.0
 
 > The Best WhatsApp Bot For Countdown, AI, Games & Fun!
-
+<p aling=centre">
 ![Version](https://i.ibb.co/WSzmq9p/00a6e7ca48c3.jpg)
 ![Stars](https://img.shields.io/github/stars/abongothomas89-netizen/WISHBOT-MD)
 
