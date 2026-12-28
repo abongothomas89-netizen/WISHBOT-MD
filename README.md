@@ -1,6 +1,6 @@
 <!-- Glowing Top Border -->
 <p align="center">
-  <img src="https://files.catbox.moe/u4nn46.jpeg/dBaSKWF.gif" height="40" width="100%">
+  <img src="" height="40" width="100%">
 </p>
 
 <div align="center">
