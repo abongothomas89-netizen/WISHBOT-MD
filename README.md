@@ -7,7 +7,7 @@
 
 <strong> WISH BOT</strong>
 <br>
-<a href="https://git.io/typing-svg">
+<a href="https://files.catbox.moe/u4nn46.jpeg">
   <img src="https://files.catbox.moe/u4nn46.jpeg?font=Orbitron&size=50&pause=1000&color=33ff00&center=true&width=910&height=100&lines=WISHBOT;Predator+Bot;Made+By+thomas+Wish" alt="Typing SVG" style="font-size: 50px;"/>
 </a>
 
