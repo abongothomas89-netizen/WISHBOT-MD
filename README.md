@@ -31,9 +31,9 @@ Pair your number here to get SESSION_ID:
 
 ## 🚀 Deploy To Heroku
 
-[![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://www.heroku.com/deploy?https://panel.sadenet.tech/template=https://github.com/abongothomas89-netizen/WISHBOT-MD)
-
-## ⚙️ Setup
+[![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://www.heroku.com/deploy?/template=https://github.com/abongothomas89-netizen/WISHBOT-MD)
+## 🚀 Deploy to //panel.sadenet.tech/
+[![Deploy](https://panel.sadenet.tech/)](https://panel.sadenet.tech/deploy?/template=https://github.com/abongothomas89-netizen/WISHBOT-MD.git)
 
 1. Pair on new pair site
 2. Copy your SESSION_ID
