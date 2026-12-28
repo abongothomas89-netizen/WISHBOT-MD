@@ -22,7 +22,7 @@
 
 Pair your number here to get SESSION_ID:
 **https://wish-545c1be248ca.herokuapp.com/**
-
+**https://wishbotpair.apps.sadenet.tech**
 1. Open the link above
 2. Enter your WhatsApp number
 3. Tap **Pair**
@@ -31,7 +31,7 @@ Pair your number here to get SESSION_ID:
 
 ## 🚀 Deploy To Heroku
 
-[![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://www.heroku.com/deploy?template=https://github.com/abongothomas89-netizen/WISHBOT-MD)
+[![Deploy](https://www.herokucdn.com/deploy/button.svg)](https://www.heroku.com/deploy?https://panel.sadenet.tech/template=https://github.com/abongothomas89-netizen/WISHBOT-MD)
 
 ## ⚙️ Setup
 
@@ -57,7 +57,7 @@ Pair your number here to get SESSION_ID:
 **Thomas Abongo**
 - GitHub: https://github.com/abongothomas89-netizen
 - Pair Site: https://wish-545c1be248ca.herokuapp.com/
-
+_ pair site https://wishbotpair.apps.sadenet.tech
 ## 📜 Credits
 
 Made with ❤️ by WISHBOT Team
