@@ -5,9 +5,6 @@
 ![Owner](https://img.shields.io/badge/Owner-Abongo_Thomas-purple)
 
 > Your Ultimate WhatsApp Assistant - Smart, Fast & Always Online!
-<div align="center"> 
-  <a href="https://git.io/typing-svg"> 
-    <img src="https://readme-typing-svg.demolab.com?
 ---
 
 ## ✨ Features
