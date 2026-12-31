@@ -3,7 +3,9 @@
 ![WISHBOT](https://img.shields.io/badge/WISHBOT-MD-green)
 ![Version](https://img.shields.io/badge/Version-1.0.0-blue)
 ![Owner](https://img.shields.io/badge/Owner-Abongo_Thomas-purple)
-
+<p align="center">
+  <img src="https://files.catbox.moe/tv0rjf.jpg" width="100%">
+</p>
 > Your Ultimate WhatsApp Assistant - Smart, Fast & Always Online!
 ---
 
