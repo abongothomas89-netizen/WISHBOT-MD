@@ -69,6 +69,8 @@ https://github.com/abongothomas89-netizen/WISHBOT-MD
   <a href="https://www.heroku.com/deploy?template=https://github.com/abongothomas89-netizen/WISHBOT-MD">
     <img src="https://img.shields.io/badge/DEPLOY_TO_HEROKU-Click_Here-purple?style=for-the-badge&logo=heroku" />
   </a>
+  ** 🚀 sadendtech deploy **
+  
   <a href="https://sadenet.com">
     <img src="https://panel.sadenet.tech/deploy?repo=https%3A%2F%2Fgithub.com%2Fabongothomas89-netizen%2FWISHBOT-MD&branch=main />
   </a>
