@@ -35,8 +35,50 @@ Get your SESSION_ID here:
 👉 https://panel.sadenet.tech/deploy?repo=https://github.com/abongothomas89-netizen/WISHBOT-MD
 
 ### 4. Local Hosting
-```bash
 git clone https://github.com/abongothomas89-netizen/WISHBOT-MD
 cd WISHBOT-MD
 npm install
 node index.js
+---
+
+## 🤖 WISHBOT Repository
+
+**Stars:** 0 ⭐ | **Forks:** 2 | **Watchers:** 0
+**Size:** 159 KB | **Updated:** 28/12/2026
+
+### 📦 Official Repo:
+https://github.com/abongothomas89-netizen/WISHBOT-MD
+
+---
+
+## 🔗 Step 2: Get Pair Code
+
+<p align="center">
+  <a href="https://wishbotpair.apps.sadenet.tech">
+    <img src="https://img.shields.io/badge/GET_PAIR_CODE-Click_Here-red?style=for-the-badge" />
+  </a>
+</p>
+
+> Pair your number on the pair site, then deploy with your SESSION_ID.
+
+---
+
+## 🚀 Step 3: Deploy Now
+
+<p align="center">
+  <a href="https://www.heroku.com/deploy?template=https://github.com/abongothomas89-netizen/WISHBOT-MD">
+    <img src="https://img.shields.io/badge/DEPLOY_TO_HEROKU-Click_Here-purple?style=for-the-badge&logo=heroku" />
+  </a>
+  <a href="https://sadenet.com">
+    <img src="https://img.shields.io/badge/DEPLOY_ON_SADENET-Easy-green?style=for-the-badge" />
+  </a>
+</p>
+
+> Do not fork — deploy directly from the link above.
+
+---
+
+## 👥 Need Help?
+
+📲 WhatsApp: 0768 666 068
+📲 WhatsApp: +254 136 114 450
