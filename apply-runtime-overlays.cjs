@@ -56,6 +56,23 @@ reactOwnerSource = reactOwnerSource
     .replaceAll("return loadConfig().emoji || '🤖';", "return loadConfig().emoji || '🦅';");
 fs.writeFileSync(reactOwnerPath, reactOwnerSource);
 
+const updateCommandPath = path.join(runtimeRoot, 'commands', 'github', 'update.js');
+if (!fs.existsSync(updateCommandPath)) {
+    console.error('[WISHBOT-MD] Cannot locate the update command in runtime source');
+    process.exit(1);
+}
+
+let updateCommandSource = fs.readFileSync(updateCommandPath, 'utf8');
+const optionalUpdateRepo = "const repoRaw = (process.env.UPDATE_REPO || '').trim();";
+const defaultUpdateRepo = "const repoRaw = (process.env.UPDATE_REPO || 'abongothomas89-netizen/Thomas254').trim();";
+if (updateCommandSource.includes(optionalUpdateRepo)) {
+    updateCommandSource = updateCommandSource.replace(optionalUpdateRepo, defaultUpdateRepo);
+} else if (!updateCommandSource.includes(defaultUpdateRepo)) {
+    console.error('[WISHBOT-MD] Cannot locate UPDATE_REPO source setting in update command');
+    process.exit(1);
+}
+fs.writeFileSync(updateCommandPath, updateCommandSource);
+
 let source = fs.readFileSync(runtimeIndex, 'utf8');
 const viewOnceImport = "import { recordViewOnceMessage } from './lib/viewOnce.js';";
 if (!source.includes("import { handleAutoVV } from './commands/automation/autovv.js';")) {
