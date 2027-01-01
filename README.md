@@ -13,6 +13,7 @@
 
 - 🤖 Automatic Replies
 - 🧠 ChatGPT AI Intelligence
+- 📥 Automatic downloads for shared TikTok, Instagram, YouTube, Facebook, and X/Twitter links
 - 👥 WhatsApp Group Management
 - 🎤 Voice Note Responses
 - 📸 Send Images & Documents

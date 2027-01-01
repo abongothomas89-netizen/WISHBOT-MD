@@ -42,6 +42,15 @@ if (!source.includes("import { handleAutoVV } from './commands/automation/autovv
     );
 }
 
+if (!source.includes("import { handleAutoUrl } from './lib/autoUrl.mjs';")) {
+    const autoVvImport = "import { handleAutoVV } from './commands/automation/autovv.js';";
+    if (!source.includes(autoVvImport)) {
+        console.error('[WISHBOT-MD] Cannot locate the auto view-once import in runtime index.js');
+        process.exit(1);
+    }
+    source = source.replace(autoVvImport, `${autoVvImport}\nimport { handleAutoUrl } from './lib/autoUrl.mjs';`);
+}
+
 if (!source.includes('handleAutoVV(sock, msg')) {
     const recordCall = 'recordViewOnceMessage(msg);';
     if (!source.includes(recordCall)) {
@@ -51,6 +60,18 @@ if (!source.includes('handleAutoVV(sock, msg')) {
     source = source.replace(
         recordCall,
         `${recordCall}\n            handleAutoVV(sock, msg, {\n                OWNER_JID: globalThis.OWNER_JID,\n                OWNER_NUMBER: globalThis.OWNER_NUMBER || process.env.OWNER_NUMBER,\n                store: sock.store,\n            }).catch((error) => console.error(\`[AUTOVV] handler failed: \${error?.message || error}\`));`,
+    );
+}
+
+if (!source.includes('handleAutoUrl(sock, msg')) {
+    const oldMessageGuard = "if (_isOldMsg && !_msgHasMedia && !msg.key?.fromMe) { _debugMsg('drop:old', msg, type); return; }";
+    if (!source.includes(oldMessageGuard)) {
+        console.error('[WISHBOT-MD] Cannot locate the stale-message guard in runtime index.js');
+        process.exit(1);
+    }
+    source = source.replace(
+        oldMessageGuard,
+        `${oldMessageGuard}\n            handleAutoUrl(sock, msg).catch((error) => console.error(\`[AUTOURL] handler failed: \${error?.message || error}\`));`,
     );
 }
 
