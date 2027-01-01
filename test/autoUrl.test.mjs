@@ -1,6 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { handleAutoUrl, supportedUrl } from '../runtime-overlays/lib/autoUrl.mjs';
+import { handleAutoUrl, platformFor, supportedUrl } from '../runtime-overlays/lib/autoUrl.mjs';
+
+test('routes supported URLs to the platform-specific downloader', () => {
+    assert.equal(platformFor('https://www.instagram.com/reel/abc/'), 'instagram');
+    assert.equal(platformFor('https://m.facebook.com/watch/?v=123'), 'facebook');
+    assert.equal(platformFor('https://x.com/user/status/123'), 'twitter');
+    assert.equal(platformFor('https://youtu.be/example'), 'youtube');
+    assert.equal(platformFor('https://facebook.com.attacker.invalid/video'), null);
+});
 
 test('accepts supported social media URLs and rejects lookalike hosts', () => {
     assert.equal(supportedUrl('Watch https://www.tiktok.com/@user/video/1'), 'https://www.tiktok.com/@user/video/1');

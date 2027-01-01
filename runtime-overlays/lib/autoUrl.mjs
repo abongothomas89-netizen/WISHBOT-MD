@@ -1,15 +1,16 @@
-const SUPPORTED_HOSTS = new Set([
-    'tiktok.com',
-    'instagram.com',
-    'youtube.com',
-    'youtu.be',
-    'facebook.com',
-    'fb.watch',
-    'x.com',
-    'twitter.com',
-]);
-
 const processedMessages = new Map();
+
+function platformFor(value) {
+    try {
+        const hostname = new URL(value).hostname.toLowerCase().replace(/^www\./, '');
+        if (hostname === 'tiktok.com' || hostname.endsWith('.tiktok.com')) return 'tiktok';
+        if (hostname === 'instagram.com' || hostname.endsWith('.instagram.com')) return 'instagram';
+        if (hostname === 'youtube.com' || hostname.endsWith('.youtube.com') || hostname === 'youtu.be') return 'youtube';
+        if (hostname === 'facebook.com' || hostname.endsWith('.facebook.com') || hostname === 'fb.watch') return 'facebook';
+        if (hostname === 'x.com' || hostname.endsWith('.x.com') || hostname === 'twitter.com' || hostname.endsWith('.twitter.com')) return 'twitter';
+    } catch {}
+    return null;
+}
 
 function messageText(message) {
     if (!message || typeof message !== 'object') return '';
@@ -44,11 +45,7 @@ function supportedUrl(text) {
     const rawUrl = match[0].replace(/[),.!?;:]+$/, '');
     try {
         const url = new URL(rawUrl);
-        const hostname = url.hostname.toLowerCase().replace(/^www\./, '');
-        const supported = [...SUPPORTED_HOSTS].some(
-            (host) => hostname === host || hostname.endsWith(`.${host}`),
-        );
-        return supported ? url.href : null;
+        return platformFor(url.href) ? url.href : null;
     } catch {
         return null;
     }
@@ -69,7 +66,8 @@ function isDuplicate(msg) {
 }
 
 async function getDownload(url) {
-    if (new URL(url).hostname.toLowerCase().endsWith('tiktok.com')) {
+    const platform = platformFor(url);
+    if (platform === 'tiktok') {
         const response = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(url)}`, {
             signal: AbortSignal.timeout(30_000),
         });
@@ -83,15 +81,49 @@ async function getDownload(url) {
         throw new Error('TikTok media was not available');
     }
 
-    const response = await fetch(
-        `https://api.siputzx.my.id/api/d/ytmp4?url=${encodeURIComponent(url)}`,
-        { signal: AbortSignal.timeout(30_000) },
-    );
-    if (!response.ok) throw new Error(`Download service returned HTTP ${response.status}`);
-    const result = await response.json();
-    const mediaUrl = result?.data?.dl || result?.data?.url || result?.result?.url;
-    if (!mediaUrl) throw new Error('No downloadable media was returned');
-    return { type: 'video', url: mediaUrl, title: result?.data?.title };
+    const social = await import('./socialDownloader.js');
+    if (platform === 'instagram') {
+        const items = [];
+        for (const media of (await social.resolveInstagram(url)).slice(0, 10)) {
+            items.push({
+                type: media.isVideo ? 'video' : 'image',
+                data: await social.downloadBuffer(media.url),
+            });
+        }
+        return { type: 'items', items };
+    }
+    if (platform === 'facebook') {
+        const media = await social.resolveFacebook(url);
+        return {
+            type: 'video',
+            data: await social.downloadBuffer(media.videoUrl),
+            title: media.title,
+        };
+    }
+    if (platform === 'twitter') {
+        const media = await social.resolveTwitter(url);
+        if (media.photo) {
+            return { type: 'image', data: await social.downloadBuffer(media.photo), title: media.desc };
+        }
+        const videoUrl = media.video_hd || media.video_sd;
+        if (!videoUrl) throw new Error('No video or image found in the X post');
+        return { type: 'video', data: await social.downloadBuffer(videoUrl), title: media.desc };
+    }
+    if (platform === 'youtube') {
+        const [{ novaDownload }, { resolveVideo }] = await Promise.all([
+            import('./novaplayApi.js'),
+            import('./ytDownloader.js'),
+        ]);
+        const info = await resolveVideo(url, {});
+        const result = await novaDownload(
+            `https://www.youtube.com/watch?v=${info.videoId}`,
+            'video',
+            360,
+            120_000,
+        );
+        return { type: 'video', data: result.buffer, title: result.title || info.title };
+    }
+    throw new Error('Unsupported platform');
 }
 
 export async function handleAutoUrl(sock, msg) {
@@ -110,8 +142,25 @@ export async function handleAutoUrl(sock, msg) {
             }
             return;
         }
+        if (download.type === 'items') {
+            for (const item of download.items) {
+                const message = item.type === 'video'
+                    ? { video: item.data, mimetype: 'video/mp4' }
+                    : { image: item.data };
+                await sock.sendMessage(chatId, message, { quoted: msg });
+            }
+            return;
+        }
+        if (download.type === 'image') {
+            await sock.sendMessage(chatId, {
+                image: download.data,
+                caption: download.title || '✅ DOWNLOADED',
+            }, { quoted: msg });
+            return;
+        }
         await sock.sendMessage(chatId, {
-            video: { url: download.url },
+            video: download.data ? download.data : { url: download.url },
+            mimetype: download.data ? 'video/mp4' : undefined,
             caption: `${download.title || '✅ DOWNLOADED'}\n\n> WISHBOT-MD`,
         }, { quoted: msg });
     } catch (error) {
@@ -122,4 +171,4 @@ export async function handleAutoUrl(sock, msg) {
     }
 }
 
-export { supportedUrl };
+export { platformFor, supportedUrl };
