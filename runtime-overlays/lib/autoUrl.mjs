@@ -127,19 +127,20 @@ async function getDownload(url) {
 }
 
 export async function handleAutoUrl(sock, msg) {
-    if (!msg?.key?.remoteJid || msg.key.fromMe || msg.key.remoteJid === 'status@broadcast' || isDuplicate(msg)) return;
+    if (!msg?.key?.remoteJid || msg.key.remoteJid === 'status@broadcast') return;
 
     const url = supportedUrl(messageText(msg.message));
-    if (!url) return;
+    if (!url || isDuplicate(msg)) return;
 
     const chatId = msg.key.remoteJid;
-    await sock.sendMessage(chatId, { text: '⏬ Downloading shared media...' }, { quoted: msg });
     try {
+        await sock.sendMessage(chatId, { react: { text: '⏬', key: msg.key } }).catch(() => {});
         const download = await getDownload(url);
         if (download.type === 'images') {
             for (const imageUrl of download.urls) {
                 await sock.sendMessage(chatId, { image: { url: imageUrl } }, { quoted: msg });
             }
+            await sock.sendMessage(chatId, { react: { text: '✅', key: msg.key } }).catch(() => {});
             return;
         }
         if (download.type === 'items') {
@@ -149,6 +150,7 @@ export async function handleAutoUrl(sock, msg) {
                     : { image: item.data };
                 await sock.sendMessage(chatId, message, { quoted: msg });
             }
+            await sock.sendMessage(chatId, { react: { text: '✅', key: msg.key } }).catch(() => {});
             return;
         }
         if (download.type === 'image') {
@@ -156,6 +158,7 @@ export async function handleAutoUrl(sock, msg) {
                 image: download.data,
                 caption: download.title || '✅ DOWNLOADED',
             }, { quoted: msg });
+            await sock.sendMessage(chatId, { react: { text: '✅', key: msg.key } }).catch(() => {});
             return;
         }
         await sock.sendMessage(chatId, {
@@ -163,11 +166,13 @@ export async function handleAutoUrl(sock, msg) {
             mimetype: download.data ? 'video/mp4' : undefined,
             caption: `${download.title || '✅ DOWNLOADED'}\n\n> WISHBOT-MD`,
         }, { quoted: msg });
+        await sock.sendMessage(chatId, { react: { text: '✅', key: msg.key } }).catch(() => {});
     } catch (error) {
         console.error(`[AUTOURL] Download failed: ${error?.message || error}`);
         await sock.sendMessage(chatId, {
             text: '❌ Could not download that link. It may be private, unavailable, or unsupported.',
-        }, { quoted: msg });
+        }, { quoted: msg }).catch(() => {});
+        await sock.sendMessage(chatId, { react: { text: '❌', key: msg.key } }).catch(() => {});
     }
 }
 

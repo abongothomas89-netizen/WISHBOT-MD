@@ -21,7 +21,7 @@ test('strips trailing punctuation from a supported URL', () => {
     assert.equal(supportedUrl('Link: https://x.com/user/status/123.'), 'https://x.com/user/status/123');
 });
 
-test('automatically downloads supported links once and ignores bot messages', async () => {
+test('reacts to and downloads supported links, including owner-shared links, only once', async () => {
     const originalFetch = globalThis.fetch;
     const calls = [];
     globalThis.fetch = async (url) => {
@@ -34,19 +34,27 @@ test('automatically downloads supported links once and ignores bot messages', as
     const sent = [];
     const sock = { sendMessage: async (...args) => sent.push(args) };
     const msg = {
-        key: { remoteJid: 'group@g.us', id: 'auto-url-test' },
+        key: { remoteJid: 'group@g.us', id: 'auto-url-test', fromMe: true },
+        message: { extendedTextMessage: { text: 'https://www.tiktok.com/@user/video/1' } },
+    };
+    const otherMsg = {
+        key: { remoteJid: 'group@g.us', id: 'auto-url-test-other' },
         message: { extendedTextMessage: { text: 'https://www.tiktok.com/@user/video/1' } },
     };
 
     try {
-        await handleAutoUrl(sock, { ...msg, key: { ...msg.key, fromMe: true } });
         await handleAutoUrl(sock, msg);
+        await handleAutoUrl(sock, otherMsg);
         await handleAutoUrl(sock, msg);
     } finally {
         globalThis.fetch = originalFetch;
     }
 
-    assert.equal(calls.length, 1);
-    assert.equal(sent.length, 2);
+    assert.equal(calls.length, 2);
+    assert.equal(sent.length, 6);
+    assert.equal(sent[0][1].react.text, '⏬');
     assert.ok(sent[1][1].video);
+    assert.equal(sent[2][1].react.text, '✅');
+    assert.equal(sent[3][1].react.text, '⏬');
+    assert.equal(sent[5][1].react.text, '✅');
 });
