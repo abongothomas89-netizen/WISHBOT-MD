@@ -65,7 +65,7 @@ https://github.com/abongothomas89-netizen/WISHBOT-MD
 
 Set `WOLVAREX_API_KEY` in your hosting provider's environment/secrets settings to enable the bot's AI provider with your own quota. On Render, add it under **Environment**; on Heroku, add it under **Settings → Config Vars**. Keep the key private and do not commit it to the repository. AI also has keyless provider fallbacks, but their availability and quotas can vary.
 
-The owner update command uses `UPDATE_REPO`, preconfigured to `abongothomas89-netizen/Thomas254` in the deployment templates. If the bot is already deployed, add that variable in your host's settings and redeploy/restart before running the update command.
+The loader defaults `UPDATE_REPO` to `abongothomas89-netizen/Thomas254` for the owner update command. You can override it in the hosting provider's environment settings. Existing deployments need to redeploy the loader to receive this default.
 
 ---
 
