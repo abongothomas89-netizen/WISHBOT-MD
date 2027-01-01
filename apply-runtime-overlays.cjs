@@ -38,22 +38,32 @@ if (!fs.existsSync(reactOwnerPath)) {
 let reactOwnerSource = fs.readFileSync(reactOwnerPath, 'utf8');
 const legacyConfigRead = "return supabase.getConfigSync(CONFIG_DB_KEY, { enabled: false, emoji: '🤖' });";
 const migratedConfigRead = [
-    'const config = supabase.getConfigSync(CONFIG_DB_KEY, { enabled: false, emoji: \'🦅\' });',
-    "    if (config.emoji === '🤖') {",
-    "        config.emoji = '🦅';",
+    'const config = supabase.getConfigSync(CONFIG_DB_KEY, { enabled: false, emoji: \'🤖\' });',
+    "    if (config.emoji === '🦅') {",
+    "        config.emoji = '🤖';",
     '        saveConfig(config);',
     '    }',
     '    return config;',
 ].join('\n        ');
+const previousConfigRead = [
+    'const config = supabase.getConfigSync(CONFIG_DB_KEY, { enabled: false, emoji: \'🦅\' });',
+    "        if (config.emoji === '🤖') {",
+    "            config.emoji = '🦅';",
+    '            saveConfig(config);',
+    '        }',
+    '        return config;',
+].join('\n');
 if (reactOwnerSource.includes(legacyConfigRead)) {
     reactOwnerSource = reactOwnerSource.replace(legacyConfigRead, migratedConfigRead);
-} else if (!reactOwnerSource.includes("emoji: '🦅'")) {
+} else if (reactOwnerSource.includes(previousConfigRead)) {
+    reactOwnerSource = reactOwnerSource.replace(previousConfigRead, migratedConfigRead);
+} else if (!reactOwnerSource.includes("emoji: '🤖'")) {
     console.error('[WISHBOT-MD] Cannot locate owner reaction default in runtime command');
     process.exit(1);
 }
 reactOwnerSource = reactOwnerSource
-    .replaceAll("return { enabled: false, emoji: '🤖' };", "return { enabled: false, emoji: '🦅' };")
-    .replaceAll("return loadConfig().emoji || '🤖';", "return loadConfig().emoji || '🦅';");
+    .replaceAll("return { enabled: false, emoji: '🦅' };", "return { enabled: false, emoji: '🤖' };")
+    .replaceAll("return loadConfig().emoji || '🦅';", "return loadConfig().emoji || '🤖';");
 fs.writeFileSync(reactOwnerPath, reactOwnerSource);
 
 const updateCommandPath = path.join(runtimeRoot, 'commands', 'github', 'update.js');
