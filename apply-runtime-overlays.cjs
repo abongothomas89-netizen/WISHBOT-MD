@@ -29,6 +29,33 @@ function copyOverlay(source, destination) {
 
 copyOverlay(overlayRoot, runtimeRoot);
 
+const reactOwnerPath = path.join(runtimeRoot, 'commands', 'automation', 'reactowner.js');
+if (!fs.existsSync(reactOwnerPath)) {
+    console.error('[WISHBOT-MD] Cannot locate the owner reaction command in runtime source');
+    process.exit(1);
+}
+
+let reactOwnerSource = fs.readFileSync(reactOwnerPath, 'utf8');
+const legacyConfigRead = "return supabase.getConfigSync(CONFIG_DB_KEY, { enabled: false, emoji: '🤖' });";
+const migratedConfigRead = [
+    'const config = supabase.getConfigSync(CONFIG_DB_KEY, { enabled: false, emoji: \'🦅\' });',
+    "    if (config.emoji === '🤖') {",
+    "        config.emoji = '🦅';",
+    '        saveConfig(config);',
+    '    }',
+    '    return config;',
+].join('\n        ');
+if (reactOwnerSource.includes(legacyConfigRead)) {
+    reactOwnerSource = reactOwnerSource.replace(legacyConfigRead, migratedConfigRead);
+} else if (!reactOwnerSource.includes("emoji: '🦅'")) {
+    console.error('[WISHBOT-MD] Cannot locate owner reaction default in runtime command');
+    process.exit(1);
+}
+reactOwnerSource = reactOwnerSource
+    .replaceAll("return { enabled: false, emoji: '🤖' };", "return { enabled: false, emoji: '🦅' };")
+    .replaceAll("return loadConfig().emoji || '🤖';", "return loadConfig().emoji || '🦅';");
+fs.writeFileSync(reactOwnerPath, reactOwnerSource);
+
 let source = fs.readFileSync(runtimeIndex, 'utf8');
 const viewOnceImport = "import { recordViewOnceMessage } from './lib/viewOnce.js';";
 if (!source.includes("import { handleAutoVV } from './commands/automation/autovv.js';")) {
