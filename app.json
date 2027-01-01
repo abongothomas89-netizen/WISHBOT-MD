@@ -35,6 +35,16 @@
       "required": false,
       "value": "Africa/Nairobi"
     },
+    "WOLVAREX_API_KEY": {
+      "description": "Optional AI provider API key for higher-quota AI access. Set privately in your hosting provider; never commit the key.",
+      "required": false,
+      "value": ""
+    },
+    "UPDATE_REPO": {
+      "description": "GitHub repository used by the owner update command.",
+      "required": false,
+      "value": "abongothomas89-netizen/Thomas254"
+    },
     "DATABASE_URL": {
       "description": "OPTIONAL: PostgreSQL connection string for persistent storage (Heroku Postgres, Supabase, Neon, Railway). Leave blank to run on SQLite only.",
       "required": false,

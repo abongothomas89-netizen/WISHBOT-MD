@@ -25,3 +25,7 @@ services:
         value: Africa/Nairobi
       - key: DATABASE_URL
         sync: false
+      - key: WOLVAREX_API_KEY
+        sync: false
+      - key: UPDATE_REPO
+        value: abongothomas89-netizen/Thomas254
