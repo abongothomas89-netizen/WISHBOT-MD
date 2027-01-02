@@ -41,7 +41,7 @@ const migratedConfigRead = [
     'const config = supabase.getConfigSync(CONFIG_DB_KEY, { enabled: false, emoji: \'🤖\' });',
     "    if (config.emoji !== '🤖') {",
     "        config.emoji = '🤖';",
-    '        saveConfig(config);',
+    '        supabase.setConfigSync(CONFIG_DB_KEY, config);',
     '    }',
     '    return config;',
 ].join('\n        ');
@@ -64,6 +64,7 @@ if (reactOwnerSource.includes(legacyConfigRead)) {
 reactOwnerSource = reactOwnerSource
     .replaceAll("if (config.emoji === '🦅' || config.emoji === '🦊') {", "if (config.emoji !== '🤖') {")
     .replaceAll("if (config.emoji === '🦅') {", "if (config.emoji !== '🤖') {")
+    .replace(/(if \(config\.emoji !== '🤖'\) \{\s*config\.emoji = '🤖';\s*)saveConfig\(config\);/, '$1supabase.setConfigSync(CONFIG_DB_KEY, config);')
     .replaceAll("return { enabled: false, emoji: '🦅' };", "return { enabled: false, emoji: '🤖' };")
     .replaceAll("return { enabled: false, emoji: '🦊' };", "return { enabled: false, emoji: '🤖' };")
     .replaceAll("return loadConfig().emoji || '🦅';", "return loadConfig().emoji || '🤖';")
