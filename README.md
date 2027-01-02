@@ -16,6 +16,7 @@
 - 📥 Automatic downloads for shared TikTok, Instagram, YouTube, Facebook, and X/Twitter links
 - 👥 WhatsApp Group Management
 - 🎤 Voice Note Responses
+- 🎵 `.soundsticker` turns a short audio clip into a waveform sticker and sends the clip as a voice note (WhatsApp stickers themselves cannot contain audio)
 - 📸 Send Images & Documents
 - ⚡ 24/7 Availability
 - 🔒 Secure & Reliable
