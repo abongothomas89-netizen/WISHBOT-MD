@@ -29,6 +29,54 @@ function copyOverlay(source, destination) {
 
 copyOverlay(overlayRoot, runtimeRoot);
 
+const videoCommandPath = path.join(runtimeRoot, 'commands', 'music media', 'video.js');
+if (!fs.existsSync(videoCommandPath)) {
+    console.error('[WISHBOT-MD] Cannot locate the YouTube video command in runtime source');
+    process.exit(1);
+}
+
+let videoCommandSource = fs.readFileSync(videoCommandPath, 'utf8');
+const videoSearchPatchMarker = '// WISHBOT: handle failed and empty YouTube searches before download';
+if (!videoCommandSource.includes(videoSearchPatchMarker)) {
+    const videoSearchStart = '            let videos = [];\n            let videoUrl = searchQuery;';
+    const videoSearchCatch = 'const found = await novaSearch(searchQuery, 5).catch(() => []);';
+    const videoButtonSection = '            // ── Interactive buttons (button mode) ────────────────────────';
+    if (!videoCommandSource.includes(videoSearchStart)
+        || !videoCommandSource.includes(videoSearchCatch)
+        || !videoCommandSource.includes(videoButtonSection)) {
+        console.error('[WISHBOT-MD] Cannot locate the YouTube search flow in video.js');
+        process.exit(1);
+    }
+
+    videoCommandSource = videoCommandSource
+        .replace(videoSearchStart, [
+            '            let searchFailed = false;',
+            '            let videos = [];',
+            '            let videoUrl = searchQuery;',
+        ].join('\n'))
+        .replace(videoSearchCatch, [
+            'const found = await novaSearch(searchQuery, 5).catch((error) => {',
+            '                    searchFailed = true;',
+            '                    console.error(`❌ [VIDEO] YouTube search failed: ${error.message}`);',
+            '                    return [];',
+            '                });',
+        ].join('\n'))
+        .replace(videoButtonSection, [
+            `            ${videoSearchPatchMarker}`,
+            '            if (!searchQuery.match(/(youtube\\.com|youtu\\.be)/i) && videos.length === 0) {',
+            '                await sock.sendMessage(jid, { react: { text: \'❌\', key: m.key } });',
+            '                const message = searchFailed',
+            '                    ? \'❌ YouTube search is unavailable right now. Try again later or send a public YouTube URL.\'',
+            '                    : `❌ No YouTube videos found for "${searchQuery}". Try another search or provide a YouTube URL.`;',
+            '                return sock.sendMessage(jid, { text: message }, { quoted: m });',
+            '            }',
+            '',
+            videoButtonSection,
+        ].join('\n'));
+
+    fs.writeFileSync(videoCommandPath, videoCommandSource);
+}
+
 const reactOwnerPath = path.join(runtimeRoot, 'commands', 'automation', 'reactowner.js');
 if (!fs.existsSync(reactOwnerPath)) {
     console.error('[WISHBOT-MD] Cannot locate the owner reaction command in runtime source');
