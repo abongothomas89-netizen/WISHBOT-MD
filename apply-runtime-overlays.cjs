@@ -121,16 +121,29 @@ if (!source.includes('handleAutoVV(sock, msg')) {
     );
 }
 
-if (!source.includes('handleAutoUrl(sock, msg')) {
-    const oldMessageGuard = "if (_isOldMsg && !_msgHasMedia && !msg.key?.fromMe) { _debugMsg('drop:old', msg, type); return; }";
-    if (!source.includes(oldMessageGuard)) {
-        console.error('[WISHBOT-MD] Cannot locate the stale-message guard in runtime index.js');
+const oldAutoUrlCall = "            handleAutoUrl(sock, msg).catch((error) => console.error(`[AUTOURL] handler failed: ${error?.message || error}`));";
+source = source.replace(`\n${oldAutoUrlCall}`, '');
+
+if (!source.includes('handleAutoUrl(sock, _batchMsg')) {
+    const batchLoop = "for (const _batchMsg of messages || []) { try { recordViewOnceMessage(_batchMsg); } catch {}";
+    if (!source.includes(batchLoop)) {
+        console.error('[WISHBOT-MD] Cannot locate the raw upsert message loop in runtime index.js');
         process.exit(1);
     }
     source = source.replace(
-        oldMessageGuard,
-        `${oldMessageGuard}\n            handleAutoUrl(sock, msg).catch((error) => console.error(\`[AUTOURL] handler failed: \${error?.message || error}\`));`,
+        batchLoop,
+        `${batchLoop}\n                handleAutoUrl(sock, _batchMsg).catch((error) => console.error(\`[AUTOURL] handler failed: \${error?.message || error}\`));`,
     );
+}
+
+const historyCommandGate = 'if (!_cmdLike) continue;';
+const historyAutoUrlCall = '                    handleAutoUrl(sock, _m).catch((error) => console.error(`[AUTOURL] handler failed: ${error?.message || error}`));';
+if (!source.includes(historyAutoUrlCall)) {
+    if (!source.includes(historyCommandGate)) {
+        console.error('[WISHBOT-MD] Cannot locate the history-sync command gate in runtime index.js');
+        process.exit(1);
+    }
+    source = source.replace(historyCommandGate, `${historyAutoUrlCall}\n                    ${historyCommandGate}`);
 }
 
 if (!source.includes('globalThis.commandsMap = commands;')) {

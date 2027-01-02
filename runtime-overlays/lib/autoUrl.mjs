@@ -128,6 +128,10 @@ async function getDownload(url) {
 
 export async function handleAutoUrl(sock, msg) {
     if (!msg?.key?.remoteJid || msg.key.remoteJid === 'status@broadcast') return;
+    const timestamp = msg.messageTimestamp
+        ? Number(msg.messageTimestamp) * 1000
+        : 0;
+    if (timestamp > 0 && Date.now() - timestamp > 60_000) return;
 
     const url = supportedUrl(messageText(msg.message));
     if (!url || isDuplicate(msg)) return;

@@ -58,3 +58,16 @@ test('reacts to and downloads supported links, including owner-shared links, onl
     assert.equal(sent[3][1].react.text, '⏬');
     assert.equal(sent[5][1].react.text, '✅');
 });
+
+test('ignores stale links replayed from message history', async () => {
+    let sent = false;
+    await handleAutoUrl(
+        { sendMessage: async () => { sent = true; } },
+        {
+            key: { remoteJid: 'group@g.us', id: 'stale-auto-url' },
+            messageTimestamp: Math.floor(Date.now() / 1000) - 120,
+            message: { conversation: 'https://youtu.be/example' },
+        },
+    );
+    assert.equal(sent, false);
+});
