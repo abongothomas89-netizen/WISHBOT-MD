@@ -39,7 +39,7 @@ let reactOwnerSource = fs.readFileSync(reactOwnerPath, 'utf8');
 const legacyConfigRead = "return supabase.getConfigSync(CONFIG_DB_KEY, { enabled: false, emoji: '🤖' });";
 const migratedConfigRead = [
     'const config = supabase.getConfigSync(CONFIG_DB_KEY, { enabled: false, emoji: \'🤖\' });',
-    "    if (config.emoji === '🦅') {",
+    "    if (config.emoji === '🦅' || config.emoji === '🦊') {",
     "        config.emoji = '🤖';",
     '        saveConfig(config);',
     '    }',
@@ -63,7 +63,9 @@ if (reactOwnerSource.includes(legacyConfigRead)) {
 }
 reactOwnerSource = reactOwnerSource
     .replaceAll("return { enabled: false, emoji: '🦅' };", "return { enabled: false, emoji: '🤖' };")
-    .replaceAll("return loadConfig().emoji || '🦅';", "return loadConfig().emoji || '🤖';");
+    .replaceAll("return { enabled: false, emoji: '🦊' };", "return { enabled: false, emoji: '🤖' };")
+    .replaceAll("return loadConfig().emoji || '🦅';", "return loadConfig().emoji || '🤖';")
+    .replaceAll("return loadConfig().emoji || '🦊';", "return loadConfig().emoji || '🤖';");
 fs.writeFileSync(reactOwnerPath, reactOwnerSource);
 
 const updateCommandPath = path.join(runtimeRoot, 'commands', 'github', 'update.js');
